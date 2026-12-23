@@ -146,23 +146,23 @@ section[id] {
     background: var(--white);
     color: var(--primary-color);
     border: 2px solid var(--white);
-    padding: 0.45rem 1.25rem;
+    padding: 0.6rem 1.5rem;
     border-radius: var(--border-radius);
     font-weight: 700;
     font-size: 0.95rem;
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     transition: var(--transition);
 }
 
 .nav-resume-btn:hover,
 .nav-resume-btn:focus {
-    background: #eef1ff;
-    color: var(--secondary-color);
+    background: var(--white);
+    color: var(--primary-color);
     text-decoration: none;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 .nav_btn {
