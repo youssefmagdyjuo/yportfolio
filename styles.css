@@ -19,6 +19,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 /* Custom Sleek Scrollbar */
@@ -45,43 +46,66 @@ body {
     line-height: 1.6;
     color: var(--text-dark);
     background-color: var(--white);
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+section[id] {
+    scroll-margin-top: 76px;
 }
 
 .container {
+    width: 100%;
     max-width: 1200px;
-    margin: 1rem auto;
-    padding: 1.5rem 2rem;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 4vw, 2rem);
 }
 
 /* Navigation Bar */
 .navbar {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: var(--white);
-    padding: 1rem 0;
+    padding: 0.9rem 0;
     position: sticky;
     top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
 .nav-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 clamp(1rem, 4vw, 2rem);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1.5rem;
 }
 
 .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
 }
 
 .nav-menu {
     display: flex;
+    align-items: center;
     list-style: none;
-    gap: 2.5rem;
+    gap: clamp(1.1rem, 2.4vw, 2.25rem);
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    margin: 0;
 }
 
 .nav-menu a {
@@ -89,61 +113,115 @@ body {
     text-decoration: none;
     transition: var(--transition);
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .nav-menu a:hover {
-    opacity: 0.8;
+    opacity: 0.85;
     text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.nav-menu a.nav-cv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nav-menu a.nav-cv-link:hover {
+    background: var(--white);
+    color: var(--primary-color);
+    opacity: 1;
+    text-decoration: none;
+    transform: translateY(-1px);
 }
 
 .nav_btn {
-    font-size: 1.5rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--border-radius);
+    font-size: 1.35rem;
     color: var(--white);
     cursor: pointer;
     display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    transition: var(--transition);
+}
+
+.nav_btn:hover {
+    background: rgba(255, 255, 255, 0.15);
 }
 
 /* Hero Section */
 .hero {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: var(--white);
-    padding: 8rem 2rem;
+    padding: clamp(4.5rem, 10vw, 8rem) clamp(1rem, 4vw, 2rem);
     text-align: center;
-    min-height: 500px;
+    min-height: clamp(420px, 60vh, 560px);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+.hero-content {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
 .hero-content h1 {
-    font-size: 3.5rem;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+    line-height: 1.15;
 }
 
 .role {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    margin-bottom: 1.1rem;
     opacity: 0.95;
     color: #e0e0ff;
 }
 
 .intro {
-    font-size: 1.1rem;
-    max-width: 600px;
-    margin: 0 auto 2rem;
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    max-width: 620px;
+    margin: 0 auto 2.25rem;
     line-height: 1.8;
-    opacity: 0.9;
+    opacity: 0.92;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
 }
 
 .cta-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
     background: var(--white);
     color: var(--primary-color);
-    padding: 1rem 2rem;
+    padding: 0.95rem 2rem;
+    min-height: 48px;
     border-radius: var(--border-radius);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
+    border: 2px solid var(--white);
     transition: var(--transition);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
@@ -153,15 +231,27 @@ body {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
+.cta-button-outline {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.cta-button-outline:hover {
+    background: var(--white);
+    color: var(--primary-color);
+}
+
 /* About Section */
 .about {
     background: var(--light-bg);
-    padding: 4rem 0.5rem;
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
 }
 
 .about h2 {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
     color: var(--primary-color);
     text-align: center;
 }
@@ -170,61 +260,72 @@ body {
     max-width: 900px;
     margin: 0 auto;
     background: var(--white);
-    padding: 3rem;
+    padding: clamp(1.25rem, 4vw, 3rem);
     border-radius: var(--border-radius);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .about-content p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
     color: var(--text-light);
     line-height: 1.8;
-    font-size: 1.05rem;
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+}
+
+.about-content p:last-child {
+    margin-bottom: 0;
 }
 
 .about-content strong {
     color: var(--primary-color);
 }
 
-ul {
+.about-content ul {
     list-style-type: disc;
-    list-style-position: inside;
-    margin-top: 1rem;
+    list-style-position: outside;
+    margin: 1rem 0 1.75rem 1.25rem;
     color: var(--text-dark);
 }
 
-ul li {
-    margin-bottom: 0.5rem;
+.about-content ul li {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    font-size: clamp(0.94rem, 1.5vw, 1.02rem);
 }
 
-ul li::marker {
+.about-content ul li:last-child {
+    margin-bottom: 0;
+}
+
+.about-content ul li::marker {
     color: var(--primary-color);
 }
 
 /* Skills Section */
 .skills {
-    padding: 4rem 0.5rem;
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
     background: var(--white);
 }
 
 .skills h2 {
-    font-size: 2.5rem;
-    margin-bottom: 3rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
     color: var(--primary-color);
     text-align: center;
 }
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .skill-category {
     background: var(--light-bg);
-    padding: 2rem;
+    padding: clamp(1.35rem, 3vw, 2rem);
     border-radius: var(--border-radius);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    min-width: 0;
 }
 
 .skill-category h3 {
@@ -260,7 +361,7 @@ ul li::marker {
 /* Projects Section */
 .projects {
     background: var(--light-bg);
-    padding: 4rem 0.5rem;
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
 }
 
 .projects .container {
@@ -268,27 +369,28 @@ ul li::marker {
 }
 
 .projects h2 {
-    font-size: 2.5rem;
-    margin-bottom: 3rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
     color: var(--primary-color);
     text-align: center;
 }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .project-card {
     background: var(--white);
     border-radius: var(--border-radius);
-    padding: 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     transition: var(--transition);
     border-left: 4px solid var(--primary-color);
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .project-card:hover {
@@ -298,39 +400,44 @@ ul li::marker {
 
 .project-card h3 {
     color: var(--primary-color);
-    margin-bottom: 1rem;
-    font-size: 1.4rem;
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    line-height: 1.3;
 }
 
 .project-description {
     color: var(--text-light);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
     line-height: 1.7;
+    font-size: clamp(0.92rem, 1.5vw, 1rem);
 }
 
 .project-details {
     background: var(--light-bg);
-    padding: 1.5rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
     border-radius: var(--border-radius);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
 }
 
 .project-details p {
     color: var(--primary-color);
     font-weight: 600;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.7rem;
 }
 
 .project-details ul {
     list-style: none;
     padding-left: 0;
+    margin: 0;
 }
 
 .project-details li {
     color: var(--text-light);
-    padding: 0.5rem 0;
-    padding-left: 1.5rem;
+    padding: 0.4rem 0;
+    padding-left: 1.4rem;
     position: relative;
+    font-size: clamp(0.9rem, 1.4vw, 0.96rem);
+    line-height: 1.6;
 }
 
 .project-details li:before {
@@ -344,16 +451,16 @@ ul li::marker {
 .technologies {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-bottom: 1.5rem;
+    gap: 0.55rem;
+    margin-bottom: 1.4rem;
 }
 
 .tech-tag {
     background: var(--primary-color);
     color: var(--white);
-    padding: 0.4rem 0.9rem;
+    padding: 0.35rem 0.85rem;
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 500;
 }
 
@@ -368,10 +475,12 @@ ul li::marker {
 .project-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     background: var(--primary-color);
     color: var(--white);
     padding: 0.65rem 1.25rem;
+    min-height: 42px;
     border-radius: var(--border-radius);
     text-decoration: none;
     font-weight: 600;
@@ -408,21 +517,21 @@ ul li::marker {
 
 /* Certificates Section */
 .certificates {
-    padding: 4rem 0.5rem;
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
     background: var(--white);
 }
 
 .certificates h2 {
-    font-size: 2.5rem;
-    margin-bottom: 2.5rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
     color: var(--primary-color);
     text-align: center;
 }
 
 .certificates-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
 }
 
 .certificate-card {
@@ -437,6 +546,7 @@ ul li::marker {
     color: inherit;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     position: relative;
+    min-width: 0;
 }
 
 .certificate-card.has-link {
@@ -459,7 +569,7 @@ ul li::marker {
 
 .cert-image-container {
     width: 100%;
-    height: 220px;
+    height: clamp(180px, 28vw, 220px);
     background: #eef2f7;
     position: relative;
     overflow: hidden;
@@ -537,7 +647,7 @@ ul li::marker {
 }
 
 .cert-content {
-    padding: 1.5rem;
+    padding: clamp(1.15rem, 2.5vw, 1.5rem);
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -553,7 +663,7 @@ ul li::marker {
 }
 
 .cert-title {
-    font-size: 1.2rem;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
     color: var(--primary-color);
     margin-bottom: 0.75rem;
     line-height: 1.35;
@@ -569,6 +679,7 @@ ul li::marker {
 
 .cert-footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
@@ -579,7 +690,7 @@ ul li::marker {
 
 .cert-date {
     font-size: 0.82rem;
-    color: #9e9e9e;
+    color: #767676;
     display: flex;
     align-items: center;
     gap: 0.35rem;
@@ -604,12 +715,12 @@ ul li::marker {
 /* Contact Section */
 .contact {
     background: var(--white);
-    padding: 4rem 2rem;
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
 }
 
 .contact h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-bottom: 0.85rem;
     color: var(--primary-color);
     text-align: center;
 }
@@ -617,34 +728,47 @@ ul li::marker {
 .contact-intro {
     text-align: center;
     color: var(--text-light);
-    margin-bottom: 3rem;
-    font-size: 1.1rem;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+    max-width: 600px;
+    font-size: clamp(0.98rem, 1.8vw, 1.1rem);
 }
 
 .contact-methods {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    max-width: 1050px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 1120px;
     margin: 0 auto;
 }
 
 .contact-item {
     background: var(--light-bg);
-    padding: 1.5rem;
+    padding: 1.5rem 1.25rem;
     border-radius: var(--border-radius);
     text-align: center;
     transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
 }
 
 .contact-item:hover {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.22);
 }
 
 .contact-item h3 {
     color: var(--primary-color);
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
     transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 1.1rem;
 }
 
 .contact-item:hover h3 {
@@ -655,7 +779,9 @@ ul li::marker {
     color: var(--primary-color);
     text-decoration: none;
     font-weight: 600;
+    font-size: 0.92rem;
     transition: var(--transition);
+    overflow-wrap: anywhere;
     word-break: break-word;
 }
 
@@ -670,7 +796,17 @@ ul li::marker {
 }
 
 .contact-info p {
-    padding: 0.5rem 0;
+    padding: 0.4rem 0;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
 }
 
 /* Footer */
@@ -678,217 +814,157 @@ ul li::marker {
     background: var(--dark-bg);
     color: var(--white);
     text-align: center;
-    padding: 2rem;
+    padding: 1.75rem 1rem;
     margin-top: 0;
+    font-size: 0.95rem;
 }
 
 /* Responsive Design */
+@media (max-width: 1024px) {
+    .contact-methods {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 960px) {
     .projects-grid {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 768px) {
-    .nav-menu {
-        gap: 1rem;
-        font-size: 0.9rem;
-    }
-
+@media (max-width: 860px) {
     .nav_btn {
-        display: block;
-    }
-
-    .hero-content h1 {
-        font-size: 2.2rem;
-    }
-
-    .role {
-        font-size: 1.1rem;
-    }
-
-    .intro {
-        font-size: 1rem;
-    }
-
-    .about h2,
-    .skills h2,
-    .projects h2,
-    .certificates h2,
-    .contact h2 {
-        font-size: 2rem;
-    }
-
-    .certificates-grid {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-    }
-
-    .about-content {
-        padding: 1.5rem;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-methods {
-        grid-template-columns: 1fr;
+        display: inline-flex;
     }
 
     .nav-container {
+        position: relative;
         gap: 1rem;
-        position: static;
     }
 
     .nav-menu {
         flex-direction: column;
+        align-items: stretch;
         text-align: left;
-        margin-top: 0;
-        gap: 1.5rem;
+        gap: 0.35rem;
         position: absolute;
-        top: 100%;
+        top: calc(100% + 0.9rem);
         left: 0;
         width: 100%;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
         background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-        padding: 2rem;
-        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-        z-index: -1;
-        transform: translateY(-150%);
+        padding: 1.25rem clamp(1rem, 4vw, 2rem) 1.5rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+        z-index: 999;
+        transform: translateY(-12px);
         opacity: 0;
         visibility: hidden;
-        transition: transform 0.4s ease, opacity 0.4s ease, visibility 0.4s ease;
+        pointer-events: none;
+        transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
     }
 
     .nav-menu.active {
         transform: translateY(0);
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
     }
 
     .nav-menu a {
         color: var(--white);
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         font-weight: 600;
-        display: block;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--border-radius);
     }
 
     .nav-menu a:hover {
-        color: #e0e0ff;
+        background: rgba(255, 255, 255, 0.14);
+        color: var(--white);
         text-decoration: none;
+    }
+
+    .nav-menu a.nav-cv-link {
+        margin-top: 0.5rem;
+        justify-content: center;
+        width: 100%;
+        padding: 0.65rem 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-grid,
+    .certificates-grid,
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-actions .cta-button {
+        width: 100%;
+        max-width: 280px;
     }
 }
 
 @media (max-width: 480px) {
-    .container {
-        padding: 1rem !important;
+    .project-links {
+        flex-direction: column;
     }
 
-    .hero {
-        padding: 4rem 1rem;
-    }
-
-    .hero-content h1 {
-        font-size: 1.8rem;
-    }
-
-    .role {
-        font-size: 1rem;
-    }
-
-    .intro {
-        font-size: 0.95rem;
-    }
-
-    .about h2,
-    .skills h2,
-    .projects h2,
-    .certificates h2,
-    .contact h2 {
-        font-size: 1.6rem;
-    }
-
-    .certificates {
-        padding: 3rem 0.5rem;
-    }
-
-    .certificates-grid {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-    }
-
-    .cert-image-container {
-        height: 190px;
-    }
-
-    .cert-content {
-        padding: 1.2rem;
-    }
-
-    .cert-title {
-        font-size: 1.1rem;
-    }
-
-    .about-content {
-        padding: 1rem;
-    }
-
-    .about-content p {
-        font-size: 0.95rem;
-    }
-
-    .project-card,
-    .skill-category,
-    .contact-item {
-        padding: 1.5rem;
-    }
-
-    .technologies {
-        gap: 0.5rem;
+    .project-link {
+        width: 100%;
     }
 
     .tech-tag {
-        font-size: 0.75rem;
+        font-size: 0.76rem;
         padding: 0.3rem 0.7rem;
     }
-}
 
+    .about-content ul {
+        margin-left: 1rem;
+    }
+}
 
 /* Toast styles */
 #toast-container {
     position: fixed;
     top: 1rem;
     right: 1rem;
+    left: 1rem;
     z-index: 9999;
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    align-items: flex-end;
+    gap: 0.5rem;
     pointer-events: none;
 }
 
 .toast {
     pointer-events: auto;
-    min-width: 340px;
-    max-width: 440px;
+    width: min(420px, 100%);
+    min-width: 0;
     background: rgba(33, 33, 33, 0.95);
     color: #fff;
-    padding: .75rem 1rem;
+    padding: 0.75rem 1rem;
     border-radius: 8px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: .5rem;
+    gap: 0.5rem;
     transform: translateY(-8px);
     opacity: 0;
-    transition: transform .25s ease, opacity .25s ease;
+    transition: transform 0.25s ease, opacity 0.25s ease;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    font-size: .95rem;
+    font-size: 0.95rem;
 }
 
 .toast.show {
@@ -903,7 +979,7 @@ ul li::marker {
     font-size: 1.1rem;
     line-height: 1;
     cursor: pointer;
-    padding: 0 .25rem;
+    padding: 0 0.25rem;
 }
 
 /* Certificate Lightbox Modal */
@@ -935,8 +1011,9 @@ ul li::marker {
 .cert-modal-dialog {
     position: relative;
     z-index: 2;
-    max-width: 90vw;
-    max-height: 90vh;
+    max-width: 92vw;
+    max-height: 92vh;
+    padding-top: 2.75rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -950,14 +1027,14 @@ ul li::marker {
 
 .cert-modal-close {
     position: absolute;
-    top: -42px;
+    top: 0;
     right: 0;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.22);
     border: none;
     color: #ffffff;
-    font-size: 1.8rem;
-    width: 36px;
-    height: 36px;
+    font-size: 1.65rem;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     cursor: pointer;
     display: flex;
@@ -973,8 +1050,8 @@ ul li::marker {
 }
 
 .cert-modal-body {
-    max-width: 85vw;
-    max-height: 80vh;
+    max-width: 88vw;
+    max-height: 76vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -987,7 +1064,7 @@ ul li::marker {
 
 #cert-modal-img {
     max-width: 100%;
-    max-height: calc(80vh - 1rem);
+    max-height: calc(76vh - 1rem);
     object-fit: contain;
     display: block;
     border-radius: 8px;
@@ -995,7 +1072,7 @@ ul li::marker {
 
 .cert-modal-caption {
     color: #f1f5f9;
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 2vw, 1rem);
     margin-top: 0.75rem;
     text-align: center;
     font-weight: 500;
@@ -1003,21 +1080,26 @@ ul li::marker {
 }
 
 @media (max-width: 480px) {
-    .cert-modal-close {
-        top: -38px;
-        right: 0;
-        width: 32px;
-        height: 32px;
-        font-size: 1.5rem;
-    }
-
     .cert-modal-body {
-        max-width: 95vw;
-        max-height: 75vh;
+        max-width: 94vw;
+        max-height: 72vh;
         padding: 0.25rem;
     }
 
     #cert-modal-img {
-        max-height: calc(75vh - 0.5rem);
+        max-height: calc(72vh - 0.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

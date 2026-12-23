@@ -11,10 +11,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Optional: Add scroll animation for elements
+// Scroll reveal animation (mobile-safe threshold so tall cards never stay hidden)
 const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
+    threshold: 0.01,
+    rootMargin: '0px 0px -20px 0px'
 };
 
 const observer = new IntersectionObserver(function (entries) {
@@ -22,6 +22,7 @@ const observer = new IntersectionObserver(function (entries) {
         if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
             entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
         }
     });
 }, observerOptions);
@@ -32,33 +33,65 @@ document.querySelectorAll('.project-card, .skill-category, .about-content, .cert
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(el);
 });
+
 // Mobile navigation toggle
 const navBtn = document.querySelector('.nav_btn');
 const navMenu = document.querySelector('.nav-menu');
 const navIcon = document.querySelector('.nav_btn i');
+const navbar = document.querySelector('.navbar');
 
-navBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    
-    if (navMenu.classList.contains('active')) {
-        navIcon.classList.remove('fa-bars');
-        navIcon.classList.add('fa-xmark');
-    } else {
-        navIcon.classList.remove('fa-xmark');
-        navIcon.classList.add('fa-bars');
-    }
-});
+function closeMobileMenu() {
+    if (!navMenu || !navBtn || !navIcon) return;
+    navMenu.classList.remove('active');
+    navBtn.setAttribute('aria-expanded', 'false');
+    navIcon.classList.remove('fa-xmark');
+    navIcon.classList.add('fa-bars');
+}
 
-// Close mobile menu on link click
-document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-            navMenu.classList.remove('active');
+if (navBtn && navMenu && navIcon) {
+    navBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        navBtn.setAttribute('aria-expanded', String(isOpen));
+
+        if (isOpen) {
+            navIcon.classList.remove('fa-bars');
+            navIcon.classList.add('fa-xmark');
+        } else {
             navIcon.classList.remove('fa-xmark');
             navIcon.classList.add('fa-bars');
         }
     });
-});
+
+    // Close mobile menu on any nav link click
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (navMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+    });
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', (e) => {
+        if (navMenu.classList.contains('active') && navbar && !navbar.contains(e.target)) {
+            closeMobileMenu();
+        }
+    });
+
+    // Close mobile menu on Escape or resize to desktop
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 860 && navMenu.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+}
 
 
 

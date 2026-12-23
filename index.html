@@ -14,18 +14,25 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <h1 class="logo">Youssef Magdy</h1>
-            <ul class="nav-menu">
+            <a href="#hero" class="logo">Youssef Magdy</a>
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="#hero">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#certificates">Certificates</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li>
+                    <a href="https://drive.google.com/file/d/1CF0MhVXm7XvDkahZysG9s5-1DgOyh8Gq/view?usp=drivesdk"
+                        class="nav-cv-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-lines"></i> CV
+                    </a>
+                </li>
             </ul>
-            <div class="nav_btn">
+            <button type="button" class="nav_btn" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="nav-menu">
                 <i class="fa-solid fa-bars"></i>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -40,7 +47,13 @@
             <p class="intro">MERN Stack Developer with a strong business background, passionate about crafting
                 efficient, user-friendly web applications. I leverage my technical expertise and business insight to
                 deliver innovative solutions that enhance user experience and drive growth.</p>
-            <a href="#contact" class="cta-button">Get In Touch</a>
+            <div class="hero-actions">
+                <a href="#contact" class="cta-button">Get In Touch</a>
+                <a href="https://drive.google.com/file/d/1CF0MhVXm7XvDkahZysG9s5-1DgOyh8Gq/view?usp=drivesdk"
+                    class="cta-button cta-button-outline" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-file-pdf"></i> View CV
+                </a>
+            </div>
         </div>
     </section>
 
@@ -640,22 +653,28 @@
                 out!</p>
             <div class="contact-methods">
                 <div class="contact-item">
-                    <h3>Email</h3>
+                    <h3><i class="fa-solid fa-envelope"></i> Email</h3>
                     <a href="mailto:Youssef.magdy.office@gmail.com">Youssef.magdy.office@gmail.com</a>
                 </div>
                 <div class="contact-item">
-                    <h3>GitHub</h3>
-                    <a href="https://github.com/youssefmagdyjuo" target="_blank">github.com/youssefmagdyjuo</a>
+                    <h3><i class="fa-brands fa-github"></i> GitHub</h3>
+                    <a href="https://github.com/youssefmagdyjuo" target="_blank"
+                        rel="noopener noreferrer">github.com/youssefmagdyjuo</a>
                 </div>
                 <div class="contact-item">
-                    <h3>LinkedIn</h3>
-                    <a href="https://linkedin.com/in/youssefmagdyshaban"
-                        target="_blank">linkedin.com/in/youssefmagdyshaban</a>
+                    <h3><i class="fa-brands fa-linkedin"></i> LinkedIn</h3>
+                    <a href="https://linkedin.com/in/youssefmagdyshaban" target="_blank"
+                        rel="noopener noreferrer">linkedin.com/in/youssefmagdyshaban</a>
+                </div>
+                <div class="contact-item">
+                    <h3><i class="fa-solid fa-file-pdf"></i> Resume / CV</h3>
+                    <a href="https://drive.google.com/file/d/1CF0MhVXm7XvDkahZysG9s5-1DgOyh8Gq/view?usp=drivesdk"
+                        target="_blank" rel="noopener noreferrer">View / Download CV</a>
                 </div>
             </div>
             <div class="contact-info">
                 <p><strong>Location:</strong> Alexandria, Egypt</p>
-                <p><strong>Phone:</strong> +201286289971</p>
+                <p><strong>Phone:</strong> <a href="tel:+201286289971">+201286289971</a></p>
             </div>
         </div>
     </section>
